@@ -242,3 +242,30 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+
+
+doc_events = {
+    "Sales Order": {
+       
+       "after_workflow_action": "kepler_negotiation.kepler_negotiation.workflow_hooks.create_discount_approval_request",
+        "before_submit": "kepler_negotiation.kepler_negotiation.workflow_hooks.validate_sales_order_submit",
+        
+        
+    },
+ 
+    "Item": {
+        "on_update": "kepler_negotiation.kepler_negotiation.item_hooks.price_list_setting"
+    },
+    "Discount Approval": {  
+        
+        "on_update": "kepler_negotiation.kepler_negotiation.workflow_hooks.discount_approval_on_update",
+       
+    }
+}
+scheduler_events = {
+    "cron": {
+        "*/15 * * * *": [
+            "kepler_negotiation.kepler_negotiation.workflow_hooks.check_draft_discount_approvals"
+        ]
+    }
+}
